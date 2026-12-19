@@ -1,8 +1,8 @@
 {
   "Name": "Realistic Terrain",
-  "Version": "0.4.0",
+  "Version": "0.5.0",
   "ApiVersion": "1.9.5.1",
-  "Description": "Terreno mais realista: rios com meandros, largura variavel, margens suaves, foz larga, e cascalho misturado com calcario no fundo e nas margens, rios 2 blocos mais largos por margem, colinas e montanhas mais naturais.",
+  "Description": "Terreno mais realista: rios com meandros, largura variavel, margens suaves, foz larga, e cascalho misturado com calcario no fundo e nas margens, rios 2 blocos mais largos por margem, colinas e montanhas mais naturais, grama alta de 2 blocos e arbustos.",
   "ScVersion": "2.4.0.0",
   "GameplayImpactLevel": "Cosmetic",
   "Author": "Seu nome",
