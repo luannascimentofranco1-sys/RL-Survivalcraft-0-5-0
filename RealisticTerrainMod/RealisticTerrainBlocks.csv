@@ -1,0 +1,3 @@
+Class Name;DefaultDisplayName;DefaultCategory;DefaultCreativeData;IsCollidable;IsPlaceable;IsDiggingTransparent;IsPlacementTransparent;IsTransparent;DefaultShadowStrength;DigMethod;DigResilience;DefaultSoundMaterialName;DestructionDebrisScale;DefaultTextureSlot;ExplosionResilience;FireDuration
+RTTallGrassBlock;Tall Grass (2 blocks);Plants;-1;FALSE;FALSE;FALSE;TRUE;TRUE;8;Hack;0;Plant;1.5;16;2;6
+RTBushBlock;Bush;Plants;-1;FALSE;FALSE;FALSE;TRUE;TRUE;6;Hack;0;Plant;1.5;1;2;6
