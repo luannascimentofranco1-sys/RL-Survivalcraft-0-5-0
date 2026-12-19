@@ -258,5 +258,70 @@ namespace Game {
             }
             return grid;
         }
+
+        // ---------------- ETAPA 4: PLANTAS NOVAS (grama alta de 2 blocos e arbusto) ----------------
+        // Onde o jogo base colocaria uma grama alta comum, sorteia: grama alta de 2 blocos,
+        // arbusto, ou deixa a grama do jogo base. As chances variam suavemente pela região
+        // (manchas mais cheias e mais vazias), então não fica uniforme.
+        public float TwoBlockGrassChance = 0.30f;
+        public float BushChance = 0.22f; // um pouco menor que a grama de 2 blocos
+
+        public override void GenerateGrassAndPlants(TerrainChunk chunk) {
+            if (!TGExtras) {
+                return;
+            }
+            int tallIndex = RTPlants.TallGrassIndex;
+            int bushIndex = RTPlants.BushIndex;
+            Engine.Random random = new(m_seed + chunk.Coords.X + 3943 * chunk.Coords.Y);
+            // Sorteio PRÓPRIO: não consome números do sorteio do jogo base, então tudo o que ele
+            // coloca (flores, cereais, árvores...) continua exatamente igual ao original.
+            Engine.Random variety = new(unchecked(m_seed ^ (chunk.Coords.X * 73856093) ^ (chunk.Coords.Y * 19349663) ^ 0x5bd1e995));
+            for (int i = 0; i < 16; i++) {
+                for (int j = 0; j < 16; j++) {
+                    for (int num = 254; num >= 0; num--) {
+                        int cellValueFast = chunk.GetCellValueFast(i, num, j);
+                        int num2 = Terrain.ExtractContents(cellValueFast);
+                        if (num2 != 0) {
+                            if (!(BlocksManager.Blocks[num2] is FluidBlock)) {
+                                int temperatureFast = chunk.GetTemperatureFast(i, j);
+                                int humidityFast = chunk.GetHumidityFast(i, j);
+                                int num3 = PlantsManager.GenerateRandomPlantValue(random, cellValueFast, temperatureFast, humidityFast, num + 1);
+                                if (num3 != 0
+                                    && tallIndex > 0
+                                    && bushIndex > 0
+                                    && Terrain.ExtractContents(num3) == 19
+                                    && !TallGrassBlock.GetIsSmall(Terrain.ExtractData(num3))) {
+                                    int worldX = chunk.Origin.X + i;
+                                    int worldZ = chunk.Origin.Y + j;
+                                    float patchTall = SimplexNoise.OctavedNoise(worldX + 4000f, worldZ - 4000f, 0.02f, 2, 2f, 0.5f);
+                                    float patchBush = SimplexNoise.OctavedNoise(worldX - 6000f, worldZ + 6000f, 0.025f, 2, 2f, 0.5f);
+                                    float pTall = Math.Min(TwoBlockGrassChance * MathUtils.Lerp(0.4f, 1.6f, patchTall), 0.6f);
+                                    float pBush = Math.Min(BushChance * MathUtils.Lerp(0.4f, 1.6f, patchBush), 0.4f);
+                                    float roll = variety.Float();
+                                    if (roll < pTall
+                                        && num + 2 <= 254
+                                        && chunk.GetCellContentsFast(i, num + 2, j) == 0) {
+                                        chunk.SetCellValueFast(i, num + 1, j, Terrain.MakeBlockValue(tallIndex, 0, 0));
+                                        chunk.SetCellValueFast(i, num + 2, j, Terrain.MakeBlockValue(tallIndex, 0, 1));
+                                        num3 = 0;
+                                    }
+                                    else if (roll >= pTall
+                                        && roll < pTall + pBush) {
+                                        num3 = Terrain.MakeBlockValue(bushIndex);
+                                    }
+                                }
+                                if (num3 != 0) {
+                                    chunk.SetCellValueFast(i, num + 1, j, num3);
+                                }
+                                if (num2 == 2) {
+                                    chunk.SetCellValueFast(i, num, j, Terrain.MakeBlockValue(8, 0, 0));
+                                }
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+        }
     }
 }
