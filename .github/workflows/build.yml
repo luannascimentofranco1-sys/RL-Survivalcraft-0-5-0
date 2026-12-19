@@ -18,7 +18,14 @@ jobs:
         run: dotnet build RealisticTerrainMod/RealisticTerrainMod.csproj -c Release -o out
 
       - name: Empacotar .scmod
-        run: zip -j RealisticTerrain.scmod out/RealisticTerrainMod.dll RealisticTerrainMod/modinfo.json
+        run: |
+          mkdir -p pkg/Assets/Textures
+          cp out/RealisticTerrainMod.dll pkg/
+          cp RealisticTerrainMod/modinfo.json pkg/
+          cp RealisticTerrainMod/RealisticTerrainBlocks.csv pkg/
+          cp RealisticTerrainMod/Assets/Textures/RealisticTerrainPlants.png pkg/Assets/Textures/
+          cd pkg
+          zip -r ../RealisticTerrain.scmod .
 
       - uses: actions/upload-artifact@v4
         with:
