@@ -4,8 +4,21 @@ using GameEntitySystem;
 namespace Game {
     public class RealisticTerrainModLoader : ModLoader {
         public override void __ModInitialize() {
-            // Pede ao jogo para chamar OnProjectLoaded neste loader
+            // Pede ao jogo para chamar estes ganchos neste loader
             ModsManager.RegisterHook("OnProjectLoaded", this);
+            ModsManager.RegisterHook("BlocksInitalized", this);
+            ModsManager.RegisterHook("TerrainChangeCell", this);
+        }
+
+        // Os blocos acabaram de ser carregados: guarda os índices das plantas novas e a textura
+        public override void BlocksInitalized() {
+            RTPlants.Initialize();
+        }
+
+        // Antes de qualquer célula do terreno mudar: mantém as 2 metades da grama alta juntas
+        public override void TerrainChangeCell(SubsystemTerrain subsystemTerrain, int x, int y, int z, int value, out bool skip) {
+            skip = false;
+            RTPlants.OnCellChanging(subsystemTerrain, x, y, z, value);
         }
 
         public override void OnProjectLoaded(Project project) {
