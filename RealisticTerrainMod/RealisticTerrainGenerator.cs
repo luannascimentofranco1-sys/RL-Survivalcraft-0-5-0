@@ -272,10 +272,10 @@ namespace Game {
             }
             int tallIndex = RTPlants.TallGrassIndex;
             int bushIndex = RTPlants.BushIndex;
-            Engine.Random random = new(m_seed + chunk.Coords.X + 3943 * chunk.Coords.Y);
+            Game.Random random = new(m_seed + chunk.Coords.X + 3943 * chunk.Coords.Y);
             // Sorteio PRÓPRIO: não consome números do sorteio do jogo base, então tudo o que ele
             // coloca (flores, cereais, árvores...) continua exatamente igual ao original.
-            Engine.Random variety = new(unchecked(m_seed ^ (chunk.Coords.X * 73856093) ^ (chunk.Coords.Y * 19349663) ^ 0x5bd1e995));
+            Game.Random variety = new(unchecked(m_seed ^ (chunk.Coords.X * 73856093) ^ (chunk.Coords.Y * 19349663) ^ 0x5bd1e995));
             for (int i = 0; i < 16; i++) {
                 for (int j = 0; j < 16; j++) {
                     for (int num = 254; num >= 0; num--) {
